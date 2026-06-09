@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pablo Premium Flixx</title>
+<title>RajaItem Marketplace</title>
 
 <style>
 body{
 margin:0;
-font-family: Arial;
-background:#0f0f0f;
+font-family:Arial;
+background:#0b0b0b;
 color:white;
 }
 
@@ -21,17 +21,22 @@ color:#f5c542;
 display:flex;
 justify-content:space-between;
 align-items:center;
+background:#111;
 }
 
-.container{
-padding:15px;
-}
+.container{padding:15px;}
 
 .box{
 background:#1c1c1c;
 padding:15px;
 border-radius:12px;
 margin-bottom:12px;
+}
+
+.title{
+color:#f5c542;
+font-weight:bold;
+margin-bottom:10px;
 }
 
 input{
@@ -43,22 +48,21 @@ margin-top:10px;
 outline:none;
 }
 
-.title{
-color:#f5c542;
-font-weight:bold;
-margin-bottom:10px;
-}
-
-.card{
+.product{
 background:#2a2a2a;
 padding:12px;
 border-radius:10px;
 margin-top:10px;
 cursor:pointer;
+transition:0.2s;
 }
 
-.card:hover{
+.product:hover{
 background:#333;
+}
+
+.product.active{
+border:2px solid #f5c542;
 }
 
 .price{
@@ -78,13 +82,23 @@ margin-top:15px;
 cursor:pointer;
 }
 
+.qris{
+width:100%;
+border-radius:10px;
+margin-top:10px;
+}
+
 .small{
 font-size:12px;
 opacity:0.7;
 }
 
-.selected{
-border:2px solid #f5c542;
+.bank{
+background:#2a2a2a;
+padding:10px;
+border-radius:10px;
+margin-top:8px;
+cursor:pointer;
 }
 </style>
 
@@ -93,7 +107,7 @@ border:2px solid #f5c542;
 <body>
 
 <div class="header">
-PABLO PREMIUM FLIXX
+RAJAITEM MARKETPLACE
 <div>☰</div>
 </div>
 
@@ -101,68 +115,88 @@ PABLO PREMIUM FLIXX
 
 <!-- WA -->
 <div class="box">
-<div class="title">1. Masukkan Nomor WhatsApp</div>
-<input id="wa" type="text" placeholder="08xxxxxxxxxx">
-<div class="small">Bisa beli berkali kali</div>
+<div class="title">1. Masukkan WhatsApp</div>
+<input id="wa" placeholder="08xxxxxxxxxx">
+<div class="small">Order akan dikirim ke WhatsApp</div>
 </div>
 
-<!-- PRODUK -->
+<!-- PRODUCT -->
 <div class="box">
 <div class="title">2. Pilih Paket</div>
 
-<div class="card" onclick="select(this,'Netflix Harian')">
-Netflix Harian 1 Hari
-<div class="price">Rp 6.700</div>
+<div class="product" onclick="select('Netflix Harian - 7K')">
+Netflix Harian
+<div class="price">Rp 7.000</div>
 </div>
 
-<div class="card" onclick="select(this,'Netflix 24 Jam')">
-Netflix 24 Jam
-<div class="price">Rp 6.800</div>
-</div>
-
-<div class="card" onclick="select(this,'Netflix Bulanan')">
-Netflix Bulanan (10 Day)
-<div class="price">Rp 19.900</div>
+<div class="product" onclick="select('Netflix Bulanan - 38K')">
+Netflix Bulanan
+<div class="price">Rp 38.000</div>
 </div>
 
 </div>
 
 <!-- PAYMENT -->
 <div class="box">
-<div class="title">3. Metode Pembayaran</div>
-<div class="card">QRIS / All Payment</div>
+<div class="title">3. Pembayaran</div>
+
+<div class="small">QRIS</div>
+<img src="qris.png" class="qris">
+
+<div class="small" style="margin-top:10px;">E-Wallet & Bank</div>
+
+<div class="bank" onclick="copy('089617561200')">
+💰 DANA - 089617561200
 </div>
 
-<button class="btn" onclick="order()">ORDER SEKARANG</button>
+<div class="bank" onclick="copy('1885478709')">
+🏦 BNI - 1885478709
+</div>
+
+<div class="bank" onclick="copy('102714771602')">
+🏦 JAGO - 102714771602
+</div>
+
+<div class="small">Klik untuk copy nomor</div>
+</div>
+
+<button class="btn" onclick="order()">ORDER VIA WHATSAPP</button>
 
 </div>
 
 <script>
-let selectedProduct = "";
 
-function select(el, name){
-selectedProduct = name;
+let selected = "";
 
-let cards = document.querySelectorAll(".card");
-cards.forEach(c => c.classList.remove("selected"));
+function select(p){
+selected = p;
 
-el.classList.add("selected");
+document.querySelectorAll(".product").forEach(e=>{
+e.classList.remove("active");
+});
+
+event.target.classList.add("active");
 }
 
 function order(){
 let wa = document.getElementById("wa").value;
 
-if(!wa || !selectedProduct){
-alert("Isi nomor WA & pilih produk!");
+if(!wa || !selected){
+alert("Isi nomor WA & pilih paket!");
 return;
 }
 
-let url = "https://wa.me/62" + wa.replace(/^0/,'') +
-"?text=Halo%20saya%20mau%20order%20" +
-encodeURIComponent(selectedProduct);
+let url = "https://wa.me/62"+wa.replace(/^0/,'')+
+"?text=Halo%20saya%20mau%20order%20:%20"+encodeURIComponent(selected);
 
 window.open(url);
 }
+
+function copy(text){
+navigator.clipboard.writeText(text);
+alert("Disalin: " + text);
+}
+
 </script>
 
 </body>
