@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pablo Premium Flixx</title>
+
+<style>
+body{
+margin:0;
+font-family: Arial;
+background:#0f0f0f;
+color:white;
+}
+
+.header{
+padding:15px;
+font-size:20px;
+font-weight:bold;
+color:#f5c542;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.container{
+padding:15px;
+}
+
+.box{
+background:#1c1c1c;
+padding:15px;
+border-radius:12px;
+margin-bottom:12px;
+}
+
+input{
+width:100%;
+padding:12px;
+border-radius:10px;
+border:none;
+margin-top:10px;
+outline:none;
+}
+
+.title{
+color:#f5c542;
+font-weight:bold;
+margin-bottom:10px;
+}
+
+.card{
+background:#2a2a2a;
+padding:12px;
+border-radius:10px;
+margin-top:10px;
+cursor:pointer;
+}
+
+.card:hover{
+background:#333;
+}
+
+.price{
+color:#f5c542;
+font-weight:bold;
+margin-top:5px;
+}
+
+.btn{
+width:100%;
+padding:15px;
+background:#f5c542;
+border:none;
+border-radius:12px;
+font-weight:bold;
+margin-top:15px;
+cursor:pointer;
+}
+
+.small{
+font-size:12px;
+opacity:0.7;
+}
+
+.selected{
+border:2px solid #f5c542;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+PABLO PREMIUM FLIXX
+<div>☰</div>
+</div>
+
+<div class="container">
+
+<!-- WA -->
+<div class="box">
+<div class="title">1. Masukkan Nomor WhatsApp</div>
+<input id="wa" type="text" placeholder="08xxxxxxxxxx">
+<div class="small">Bisa beli berkali kali</div>
+</div>
+
+<!-- PRODUK -->
+<div class="box">
+<div class="title">2. Pilih Paket</div>
+
+<div class="card" onclick="select(this,'Netflix Harian')">
+Netflix Harian 1 Hari
+<div class="price">Rp 6.700</div>
+</div>
+
+<div class="card" onclick="select(this,'Netflix 24 Jam')">
+Netflix 24 Jam
+<div class="price">Rp 6.800</div>
+</div>
+
+<div class="card" onclick="select(this,'Netflix Bulanan')">
+Netflix Bulanan (10 Day)
+<div class="price">Rp 19.900</div>
+</div>
+
+</div>
+
+<!-- PAYMENT -->
+<div class="box">
+<div class="title">3. Metode Pembayaran</div>
+<div class="card">QRIS / All Payment</div>
+</div>
+
+<button class="btn" onclick="order()">ORDER SEKARANG</button>
+
+</div>
+
+<script>
+let selectedProduct = "";
+
+function select(el, name){
+selectedProduct = name;
+
+let cards = document.querySelectorAll(".card");
+cards.forEach(c => c.classList.remove("selected"));
+
+el.classList.add("selected");
+}
+
+function order(){
+let wa = document.getElementById("wa").value;
+
+if(!wa || !selectedProduct){
+alert("Isi nomor WA & pilih produk!");
+return;
+}
+
+let url = "https://wa.me/62" + wa.replace(/^0/,'') +
+"?text=Halo%20saya%20mau%20order%20" +
+encodeURIComponent(selectedProduct);
+
+window.open(url);
+}
+</script>
+
+</body>
+</html>
